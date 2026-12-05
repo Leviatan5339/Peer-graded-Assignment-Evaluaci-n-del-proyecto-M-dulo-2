@@ -4,6 +4,8 @@ export interface Destino {
   id: number
   nombre: string
   descripcion: string
+  categoria?: string
+  favorito?: boolean
 }
 
 // Servicio global: providedIn 'root' lo registra en el inyector raiz (DI global)
@@ -15,6 +17,9 @@ export class DestinosService {
     { id: 3, nombre: 'Celestun', descripcion: 'Reserva de la biosfera famosa por sus flamencos.' },
   ]
 
+  // Destinos que pueden aparecer al hacer pull to refresh
+  private pool: string[] = ['Izamal', 'Valladolid', 'Progreso', 'Tulum', 'Bacalar', 'Holbox', 'Calakmul', 'Campeche', 'Merida', 'Rio Lagartos']
+
   obtenerTodos(): Destino[] {
     return this.destinos
   }
@@ -23,12 +28,30 @@ export class DestinosService {
     return this.destinos.find((d) => d.id === id)
   }
 
-  agregar(nombre: string): void {
+  private siguienteId(): number {
+    return this.destinos.length ? Math.max(...this.destinos.map((d) => d.id)) + 1 : 1
+  }
+
+  agregar(nombre: string): Destino | undefined {
     const limpio = (nombre || '').trim()
     if (!limpio) {
-      return
+      return undefined
     }
-    const id = this.destinos.length ? Math.max(...this.destinos.map((d) => d.id)) + 1 : 1
-    this.destinos.push({ id, nombre: limpio, descripcion: 'Destino agregado por el usuario.' })
+    const nuevo: Destino = { id: this.siguienteId(), nombre: limpio, descripcion: 'Destino agregado por el usuario.' }
+    this.destinos.push(nuevo)
+    return nuevo
+  }
+
+  // Simula un servicio que devuelve un destino nuevo aleatorio
+  agregarAleatorio(): Destino | undefined {
+    const usados = this.destinos.map((d) => d.nombre)
+    const libres = this.pool.filter((n) => usados.indexOf(n) < 0)
+    if (!libres.length) {
+      return undefined
+    }
+    const nombre = libres[Math.floor(Math.random() * libres.length)]
+    const nuevo: Destino = { id: this.siguienteId(), nombre, descripcion: 'Destino descubierto al actualizar la lista.' }
+    this.destinos.push(nuevo)
+    return nuevo
   }
 }

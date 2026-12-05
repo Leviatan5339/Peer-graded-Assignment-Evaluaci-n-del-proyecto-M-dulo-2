@@ -1,16 +1,19 @@
-# Mis Destinos - NativeScript Modulo 1
+# Mis Destinos - NativeScript Modulo 2
 
-Proyecto basado en la plantilla `@nativescript/template-drawer-navigation-ng` (side drawer con routing modular).
+Continuacion del proyecto del Modulo 1 (plantilla `@nativescript/template-drawer-navigation-ng`).
 
-## Que se agrego
-- Modulo nuevo `src/app/destinos/` (`DestinosModule`) con su propio routing (`DestinosRoutingModule`), cargado de forma lazy desde `app-routing.module.ts`.
-- Dos componentes nuevos: `DestinosComponent` (lista) y `DestinoDetalleComponent` (detalle).
-- Servicio nuevo `DestinosService` (`providedIn: 'root'`) inyectado por DI global en ambos componentes.
-- Lista con `*ngFor` en `destinos.component.html`.
-- Opcion "Destinos" en el side drawer (`app.component.html`).
-- Estilos sobrecargados por plataforma en `src/app.android.scss` y `src/app.ios.scss` (clase `.destino-card`, etc.).
-- Icono propio `ic_destino.png` en `App_Resources/Android/.../drawable-xxhdpi` y `App_Resources/iOS/Assets.xcassets/ic_destino.imageset`, usado como `res://ic_destino`.
-- En `destinos.component.ts`, la variable `plataforma` solo se reasigna cuando `isAndroid` es verdadero.
+## Que se agrego en este modulo (`src/app/buscar/`)
+- **Pagina de busqueda** (`BuscarComponent`, ruta `/buscar`, opcion "Buscar" en el side drawer).
+- **ListView con plantilla anidada con FlexboxLayout** (`buscar.component.html`).
+- **Navegacion de listado a detalle**: `onItemTap` usa `RouterExtensions.navigate(['/destinos/detalle', id])`.
+- **Pull to refresh** con el plugin `@nativescript-community/ui-pulltorefresh`: al jalar la lista se agrega un destino aleatorio de un servicio (`DestinosService.agregarAleatorio`).
+- **Dialogo tipo action** (`Dialogs.action`) con el boton "Categoria": modifica el atributo `categoria` del objeto.
+- **Toast** (`ToastService`, `android.widget.Toast`) para avisar de altas, cambios de categoria, favoritos y refresh. En iOS se usa un aviso simple.
+- **Two way binding** `[(ngModel)]` en el filtro de busqueda y en el formulario de alta.
+- **Validador personalizado** con directiva (`MinLongitudDirective`, `[minLongitud]="3"`).
+- **Deteccion de gestos**: `(longPress)` sobre el boton de estrella para marcar favorito.
+- **Animacion**: el boton de estrella rota 360 grados con `view.animate({ rotate: 360 })`.
+- **Splash screen personalizado para Android**: `App_Resources/Android/src/main/res/drawable-nodpi/splash_screen.xml` + `splash_logo.png` (fondo verde y logo propio).
 
 ## Ejecutar
 ```

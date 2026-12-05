@@ -1,0 +1,37 @@
+<ActionBar>
+  <GridLayout columns="50, *">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Buscar destinos" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, auto, auto, *">
+  <!-- Two way binding en el formulario de busqueda -->
+  <TextField row="0" hint="Buscar destino..." [(ngModel)]="filtro" (ngModelChange)="filtrar()" class="m-x-12"></TextField>
+
+  <!-- Formulario con validador personalizado (directiva minLongitud) -->
+  <GridLayout row="1" columns="*, auto" class="m-x-12">
+    <TextField col="0" name="nuevo" #campoNuevo="ngModel" [(ngModel)]="nuevo" minLongitud="3"
+      hint="Agregar destino (minimo 3 letras)"></TextField>
+    <Button col="1" text="Agregar" [isEnabled]="campoNuevo.valid" (tap)="agregar(); campoNuevo.reset('')"></Button>
+  </GridLayout>
+  <Label row="2" *ngIf="campoNuevo.invalid && campoNuevo.dirty" text="Escribe al menos 3 caracteres"
+    color="#c0392b" fontSize="12" class="m-x-12"></Label>
+
+  <!-- Pull to refresh con ListView y plantilla anidada con FlexboxLayout -->
+  <PullToRefresh row="3" (refresh)="onRefresh($event)">
+    <ListView [items]="resultados" (itemTap)="onItemTap($event)" separatorColor="transparent">
+      <ng-template let-item="item">
+        <FlexboxLayout class="destino-card" flexDirection="row" alignItems="center">
+          <Image src="res://ic_destino" width="40" height="40" class="m-r-10"></Image>
+          <FlexboxLayout flexDirection="column" flexGrow="1">
+            <Label [text]="item.nombre" class="destino-nombre"></Label>
+            <Label [text]="item.categoria || 'Sin categoria'" class="destino-desc"></Label>
+          </FlexboxLayout>
+          <Button text="Categoria" (tap)="elegirCategoria(item)"></Button>
+          <Button [text]="estrella(item)" (longPress)="alternarFavorito($event, item)"></Button>
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>

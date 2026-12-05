@@ -54,6 +54,10 @@
           <Image col="0" src="res://ic_destino" width="24" height="24" class="m-r-10"></Image>
           <Label col="1" text="Destinos" class="list-group-item-text"></Label>
         </GridLayout>
+        <GridLayout columns="auto, *" class="list-group-item" [class.selected]="isComponentSelected('/buscar')" (tap)="onNavItemTap('/buscar')">
+          <Image col="0" src="res://ic_destino" width="24" height="24" class="m-r-10"></Image>
+          <Label col="1" text="Buscar" class="list-group-item-text"></Label>
+        </GridLayout>
         <GridLayout
           columns="auto, *"
           class="nt-drawer__list-item"
