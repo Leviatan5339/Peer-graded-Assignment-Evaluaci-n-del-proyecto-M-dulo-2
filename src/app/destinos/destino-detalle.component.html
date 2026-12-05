@@ -1,0 +1,8 @@
+<ActionBar title="Detalle del destino"></ActionBar>
+
+<StackLayout class="destino-card">
+  <Image src="res://ic_destino" width="64" height="64" horizontalAlignment="left"></Image>
+  <Label [text]="destino?.nombre || 'No encontrado'" class="destino-nombre"></Label>
+  <Label [text]="destino?.descripcion" class="destino-desc" textWrap="true"></Label>
+  <Button text="Volver" (tap)="volver()" class="m-t-12"></Button>
+</StackLayout>

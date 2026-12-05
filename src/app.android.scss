@@ -2,3 +2,16 @@
 @import 'app-common';
 
 // Place any CSS rules you want to apply only on Android here
+
+/* ===== Modulo Destinos: estilos propios de Android ===== */
+.destino-card {
+  margin: 6 12;
+  padding: 12;
+  background-color: #e9f1ec;
+  border-radius: 4;
+  border-left-width: 4;
+  border-left-color: #2e7d5b;
+}
+.destino-nombre { font-size: 18; font-weight: bold; color: #1d2b22; }
+.destino-desc { font-size: 13; color: #4a5b50; }
+.destino-saludo { font-size: 14; color: #2e7d5b; margin: 8 12; }

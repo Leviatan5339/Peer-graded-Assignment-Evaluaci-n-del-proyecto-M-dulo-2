@@ -2,3 +2,16 @@
 @import 'app-common';
 
 // Place any CSS rules you want to apply only on iOS here
+
+/* ===== Modulo Destinos: estilos propios de iOS ===== */
+.destino-card {
+  margin: 8 14;
+  padding: 14;
+  background-color: #e9f1ec;
+  border-radius: 14;
+  border-width: 1;
+  border-color: #b9d3c3;
+}
+.destino-nombre { font-size: 17; font-weight: 600; color: #1d2b22; }
+.destino-desc { font-size: 12; color: #4a5b50; }
+.destino-saludo { font-size: 13; color: #2e7d5b; margin: 10 14; }

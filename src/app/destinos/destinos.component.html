@@ -1,0 +1,29 @@
+<ActionBar>
+  <GridLayout columns="50, *" class="action-bar-title-grid">
+    <Label col="0" text="&#9776;" class="action-bar-title" fontSize="24" (tap)="onDrawerButtonTap()"></Label>
+    <Label col="1" text="Destinos" class="action-bar-title"></Label>
+  </GridLayout>
+</ActionBar>
+
+<GridLayout rows="auto, auto, *">
+  <Label row="0" [text]="plataforma" class="destino-saludo"></Label>
+
+  <GridLayout row="1" columns="*, auto" class="m-x-12">
+    <TextField #nuevo col="0" hint="Nuevo destino"></TextField>
+    <Button col="1" text="Agregar" (tap)="agregar(nuevo.text); nuevo.text = ''"></Button>
+  </GridLayout>
+
+  <ScrollView row="2">
+    <StackLayout>
+      <!-- Lista con ngFor -->
+      <GridLayout *ngFor="let destino of destinos" columns="auto, *" class="destino-card"
+        [nsRouterLink]="['/destinos/detalle', destino.id]">
+        <Image col="0" src="res://ic_destino" width="40" height="40" class="m-r-10"></Image>
+        <StackLayout col="1">
+          <Label [text]="destino.nombre" class="destino-nombre"></Label>
+          <Label [text]="destino.descripcion" class="destino-desc" textWrap="true"></Label>
+        </StackLayout>
+      </GridLayout>
+    </StackLayout>
+  </ScrollView>
+</GridLayout>
